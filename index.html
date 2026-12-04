@@ -160,6 +160,7 @@ const DATA='Ck0yW1Z2PEe/t+WB4Mu/w6jjDbfav5MV4LGg6KLova+25k/9i+CyUb/SqdL93LXS/LPh
 const dec=(s,k)=>{const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0)),kb=new TextEncoder().encode(k);for(let i=0;i<b.length;i++)b[i]^=kb[i%kb.length];return JSON.parse(new TextDecoder().decode(b))};
 const BANK=dec(DATA,'qosyl-geo-510');
 const PINH='963441d3';
+const FORM={"url": "", "e": {}};
 const fnv=s=>{let h=0x811c9dc5;for(const c of new TextEncoder().encode(s)){h^=c;h=Math.imul(h,16777619)>>>0}return h.toString(16)};
 const BAND=g=>g<=6?'A':g<=8?'B':'C';
 const qg=+new URLSearchParams(location.search).get('k');
@@ -229,8 +230,21 @@ renderQ();
 function finish(reason){
 if(!st||st.status!=='started')return;
 clearInterval(tick);Object.assign(st,{status:'done',reason,finishedAt:Date.now(),score:score(st)});
-save();showResult();
+save();report();showResult();
 }
+
+function dur(ms){const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+' мин '+(s%60)+' с'}
+function details(){return(st.qs||[]).map((s,k)=>{const q=pq(s);if(!q.x)return '';const a=+((st.ans||[])[k]??-1);const t=q.x[0].trim(),sep=/[—:]$/.test(t)?' ':' — ';return a===0?`${k+1}. ✓ ${t}${sep}${q.x[1]}`:a>=0&&a<4?`${k+1}. ✗ ${t} → ответ: ${q.x[a+1]}; верно: ${q.x[1]}`:`${k+1}. — ${t} → нет ответа; верно: ${q.x[1]}`}).filter(Boolean).join('\n')}
+function report(){
+if(!FORM.url||!st||st.status!=='done'||st.sent)return;
+if(navigator.onLine===false){sstat();return}
+const s=st.score??score(st),v={name:st.name,grade:gname(st.grade),score:String(s),mark:String(mark(s)),how:String(st.reason||'').replace(/\.$/,'')+' ('+dur((st.finishedAt||Date.now())-st.startedAt)+')',ans:details()};
+const b=new URLSearchParams();for(const k in FORM.e)if(v[k]!=null)b.append(FORM.e[k],v[k]);
+let ok=false;try{ok=navigator.sendBeacon(FORM.url,b)}catch(e){}
+if(!ok){try{fetch(FORM.url,{method:'POST',mode:'no-cors',body:b,keepalive:true}).catch(()=>{})}catch(e){}}
+st.sent=Date.now();save();sstat();
+}
+function sstat(){const el=$('sent');if(!el||!FORM.url||!st)return;el.classList.remove('hide');el.textContent=st.sent?'Результат отправлен учителю.':'Результат ещё не отправлен: нет интернета. Он отправится сам, как только интернет появится. Не закрывайте страницу.'}
 
 function showResult(){
 show('result');window.scrollTo(0,0);
@@ -239,7 +253,8 @@ $('res').innerHTML=`<div class="lock"><svg width="30" height="30" viewBox="0 0 4
 <div class="card"><div class="rname">${esc(st.name)}</div><div class="mute">${esc(gname(st.grade))}${st.finishedAt?' · '+esc(when(st.finishedAt)):''}</div>
 <div class="score"><div class="big">${s}<small> / ${PER}</small></div><div class="mk" aria-label="Отметка">${mark(s)}</div></div>
 <p style="margin:0">Отвечено ${n} из ${PER} вопросов${n<PER?`, ещё ${PER-n} без ответа`:''}.</p>
-<p class="mute" style="margin:10px 0 0">Правильные ответы не показываются, чтобы их нельзя было передать другим.</p></div>`;
+<p class="mute" style="margin:10px 0 0">Правильные ответы не показываются, чтобы их нельзя было передать другим.</p><p id="sent" class="hide" style="margin:10px 0 0;font-weight:600"></p></div>`;
+sstat();
 }
 
 function pinState(){try{return JSON.parse(localStorage.getItem(PKEY))||{n:0,until:0}}catch(e){return{n:0,until:0}}}
@@ -271,7 +286,8 @@ $('tBtn').addEventListener('click',()=>{$('tBox').classList.toggle('hide');if(!$
 $('pinBtn').addEventListener('click',tryPin);
 $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
 
-if(st){if(st.status==='started'){Object.assign(st,{status:'done',reason:'Квиз был прерван: страница закрылась во время работы.',finishedAt:Date.now(),score:score(st)});save()}showResult()}else show('intro');
+if(st){if(st.status==='started'){Object.assign(st,{status:'done',reason:'Квиз был прерван: страница закрылась во время работы.',finishedAt:Date.now(),score:score(st)});save()}showResult();report()}else show('intro');
+addEventListener('online',report);
 }
 </script>
 </body>
