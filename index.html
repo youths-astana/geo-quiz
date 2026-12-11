@@ -15,8 +15,8 @@
    PICTURE: a spinning globe in a coloured sky band; confetti and a medal stamp when you finish
    COLOUR/TYPE: one accent per section on white paper, gold for seals; Unbounded titles + Golos Text
    LAYOUT: coloured band on top, card overlapping it with name and class first, one question per screen */
-:root{color-scheme:light dark;--acc:#0a7f9c;--accd:#07596d;--accl:#84bfce;--soft:#e4f1f4;--acct:#0a7f9c;--acc22:rgba(10,127,156,0.22);--acc70:rgba(10,127,156,0.7);--bg:#f1f5f6;--card:#fff;--ink:#13252a;--mute:#5a6e72;--line:#d9e3e5;--gold:#e0a800;--warn:#fff6d6;--bad:#c2362b}
-@media (prefers-color-scheme:dark){:root{--bg:#0c1416;--card:#142023;--ink:#e8f0f1;--mute:#94a8ac;--line:#29393d;--soft:#132a30;--acct:#84bfce;--warn:#3a2f08;--bad:#ff7a6e}}
+:root{color-scheme:light dark;--acc:#0a7f9c;--accd:#07596d;--accl:#84bfce;--soft:#e4f1f4;--acct:#0a7f9c;--acc22:rgba(10,127,156,0.22);--acc70:rgba(10,127,156,0.7);--bg:#f1f5f6;--card:#fff;--ink:#13252a;--mute:#5a6e72;--line:#d9e3e5;--gold:#e0a800;--warn:#fff6d6;--bad:#c2362b;--badbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1416;--card:#142023;--ink:#e8f0f1;--mute:#94a8ac;--line:#29393d;--soft:#132a30;--acct:#84bfce;--warn:#3a2f08;--bad:#ff7a6e;--badbg:#3a1512}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:hidden}
 h1,.disp{font-family:Unbounded,"Golos Text",system-ui,sans-serif}
@@ -118,7 +118,7 @@ canvas.confetti{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:1
 <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#e0a800"/><rect x="13" y="20" width="18" height="14" rx="3" fill="#fff"/><path d="M16 20v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3"/><circle cx="22" cy="27" r="2.2" fill="#e0a800"/></svg>
 <div><b>Только одна попытка.</b>
 <ul>
-<li>Если свернуть браузер, переключиться на другое приложение или заблокировать экран, квиз сразу закроется, и войти снова будет нельзя.</li>
+<li><b>Списывать нельзя.</b> Если свернуть браузер, переключиться на другое приложение или заблокировать экран, вы получите предупреждение. Если выйти второй раз, квиз закроется, и войти снова будет нельзя.</li>
 <li>На каждый вопрос 45 секунд. Вернуться к прошлому вопросу нельзя.</li>
 <li>У каждого ученика свой порядок вопросов и ответов.</li>
 <li id="ruleEnd">В конце вы увидите свой балл. Правильные ответы увидит учитель.</li>
@@ -141,8 +141,8 @@ canvas.confetti{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:1
 <svg width="72" height="64" viewBox="0 0 72 64" aria-hidden="true"><path d="M36 4 69 60H3Z" fill="#e0a800" stroke="#e0a800" stroke-width="6" stroke-linejoin="round"/><rect x="32.5" y="22" width="7" height="22" rx="3.5" fill="#fff"/><circle cx="36" cy="51" r="4" fill="#fff"/></svg>
 <h2 id="warnH">Не выходите из квиза!</h2>
 <p>Пока идёт квиз, <b>не сворачивайте браузер</b>, не переключайтесь на другие приложения, не открывайте шторку уведомлений и <b>не блокируйте экран</b>.</p>
-<p>Если выйти хотя бы на секунду, <b>квиз сразу закроется</b>, и пройти его заново будет нельзя.</p>
-<p class="tip">Включите режим «Не беспокоить», чтобы звонок или сообщение не закрыли квиз.</p>
+<p><b>Списывать нельзя.</b> За первый выход из квиза — <b>предупреждение</b>. Если выйти второй раз, <b>квиз закроется</b>, и пройти его заново будет нельзя. Учитель увидит, сколько раз вы выходили.</p>
+<p class="tip">Включите режим «Не беспокоить»: звонок или сообщение тоже считаются выходом из квиза.</p>
 <button class="btn big" id="goBtn" disabled>Понятно, начать</button>
 <button class="btn ghost" id="backBtn">Назад</button>
 </div>
@@ -167,6 +167,8 @@ canvas.confetti{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:1
 @keyframes pulse{50%{transform:scale(1.1)}}
 .alert{display:flex;gap:10px;align-items:center;background:var(--warn);border:1.5px solid var(--gold);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;margin:0 0 16px}
 .alert svg{flex:none;animation:tw 2.4s ease-in-out infinite}
+.alert.last{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.alert.last svg path{fill:#c2362b;stroke:#c2362b}
 .qtext{font-size:clamp(20px,4.8vw,24px);line-height:1.3;font-weight:700;margin:0 0 18px;text-wrap:pretty}
 .opts{display:grid;gap:10px}
 .op{display:flex;gap:12px;align-items:center;text-align:start;width:100%;min-height:60px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:17px;line-height:1.35;transition:border-color .15s,background .15s}
@@ -192,12 +194,22 @@ canvas.confetti{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:1
 </header>
 <main class="wrap">
 <div class="card qcard" id="qcard">
-<div class="alert" role="note"><svg width="22" height="20" viewBox="0 0 72 64" aria-hidden="true"><path d="M36 4 69 60H3Z" fill="#e0a800" stroke="#e0a800" stroke-width="6" stroke-linejoin="round"/><rect x="32.5" y="22" width="7" height="22" rx="3.5" fill="#fff"/><circle cx="36" cy="51" r="4" fill="#fff"/></svg>Не выходите из квиза: он сразу закроется.</div>
+<div class="alert" id="qAlert" role="note"><svg width="22" height="20" viewBox="0 0 72 64" aria-hidden="true"><path d="M36 4 69 60H3Z" fill="#e0a800" stroke="#e0a800" stroke-width="6" stroke-linejoin="round"/><rect x="32.5" y="22" width="7" height="22" rx="3.5" fill="#fff"/><circle cx="36" cy="51" r="4" fill="#fff"/></svg><span id="qAlertT">Не выходите из квиза: списывать нельзя. Второй выход закроет квиз.</span></div>
 <p class="qtext" id="qText"></p>
 <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
 <button class="btn" id="nextBtn" disabled>Ответить</button>
 </div>
 </main>
+<div id="warn2" class="dlg hide" role="alertdialog" aria-modal="true" aria-labelledby="w2H" aria-describedby="w2T">
+<div class="card wc">
+<svg width="72" height="64" viewBox="0 0 72 64" aria-hidden="true"><path d="M36 4 69 60H3Z" fill="#c2362b" stroke="#c2362b" stroke-width="6" stroke-linejoin="round"/><rect x="32.5" y="22" width="7" height="22" rx="3.5" fill="#fff"/><circle cx="36" cy="51" r="4" fill="#fff"/></svg>
+<h2 id="w2H">Вы вышли из квиза!</h2>
+<p id="w2T"><b>Списывать нельзя.</b> Это первое и последнее предупреждение.</p>
+<p>Если выйдете ещё раз, <b>квиз закроется</b>, и пройти его заново будет нельзя. Учитель увидит, что вы выходили.</p>
+<p class="tip" id="w2Tip"></p>
+<button class="btn big" id="goBtn2" disabled>Понятно, продолжить</button>
+</div>
+</div>
 </section>
 
 <section id="result" class="hide">
@@ -279,7 +291,8 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i]
 const pq=s=>{const[id='',o='']=String(s).split(':');return{id,o:o.split('').map(Number),x:(BANK[id[0]]||[])[+id.slice(1)]}};
 const score=r=>(Array.isArray(r.ans)?r.ans:[]).reduce((t,v)=>t+(+v===0?1:0),0);
 const when=t=>t?new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
-let st=load(),cur='intro',sel=null,tick=null,dl=0,busy=false,wt=null;
+let st=load(),cur='intro',sel=null,tick=null,dl=0,busy=false,wt=null,wt2=null,pauseAt=0;
+const SECOND='Вы вышли из квиза второй раз — квиз закрыт.';
 
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.startedAt?v:null}catch(e){return null}}
 function save(){try{if(st)localStorage.setItem(KEY,JSON.stringify(st));else localStorage.removeItem(KEY)}catch(e){}}
@@ -318,14 +331,18 @@ function start(){
 if(st)return;
 $('warn').classList.add('hide');clearInterval(wt);
 st={status:'started',sid:SID,name:$('nm').value.trim(),cls:$('cl').value.trim(),startedAt:Date.now(),qs:pick().map(id=>{const x=BANK[id[0]][+id.slice(1)];return id+':'+shuf([...Array(x.length-1).keys()]).join('')}),ans:[],i:0};
-st.ans=st.qs.map(()=>-1);
+st.ans=st.qs.map(()=>-1);st.exits=0;st.awayMs=0;
 save();
+enterQuiz();renderQ();
+}
+function enterQuiz(){
 $('who').innerHTML=`${esc(st.name)} <span>· ${esc(st.cls)}</span>`;
 $('qsec').innerHTML=IC[S.ic]+'<span>'+esc(S.t)+'</span>';
-show('quiz');renderQ();
+show('quiz');setAlert();
 }
+function setAlert(){const last=!!(st&&st.exits>=1);$('qAlert').classList.toggle('last',last);$('qAlertT').textContent=last?'Предупреждение уже было. Следующий выход закроет квиз.':'Не выходите из квиза: списывать нельзя. Второй выход закроет квиз.'}
 
-function renderQ(){
+function renderQ(keep){
 const q=pq(st.qs[st.i]);sel=null;busy=false;
 $('qNo').textContent=st.i+1;
 $('prog').innerHTML=st.qs.map((_,k)=>`<i class="${k<st.i?'d':k===st.i?'c':''}"></i>`).join('');
@@ -333,11 +350,11 @@ $('qText').textContent=q.x[0];
 $('opts').innerHTML=q.o.map((oi,k)=>`<button type="button" class="op" role="radio" aria-checked="false" data-o="${oi}" style="--i:${k}"><span class="l">${LET[k]}</span><span>${esc(q.x[oi+1])}</span></button>`).join('');
 $('nextBtn').disabled=true;$('nextBtn').textContent=st.i===N-1?'Ответить и завершить':'Ответить';
 const c=$('qcard');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');setTimeout(()=>c.classList.remove('in'),900);
-dl=Date.now()+PER_SEC*1000;clearInterval(tick);tick=setInterval(tickF,200);tickF();
+dl=keep&&st.dl?st.dl:Date.now()+PER_SEC*1000;st.dl=dl;save();clearInterval(tick);tick=setInterval(tickF,200);tickF();
 window.scrollTo(0,0);
 }
 function tickF(){
-if(!st||st.status!=='started')return;
+if(!st||st.status!=='started'||st.away||pauseAt)return;
 const left=Math.max(0,dl-Date.now()),s=Math.ceil(left/1000);
 $('secs').textContent=s;$('ring').style.strokeDashoffset=String(CIRC*(1-left/(PER_SEC*1000)));
 $('qtimer').classList.toggle('low',s<=10);
@@ -352,8 +369,36 @@ renderQ();
 }
 function finish(reason){
 if(!st||st.status!=='started')return;
-clearInterval(tick);Object.assign(st,{status:'done',reason,full:reason===DONE,finishedAt:Date.now(),score:score(st)});
+clearInterval(tick);clearInterval(wt2);pauseAt=0;$('warn2').classList.add('hide');Object.assign(st,{status:'done',reason,full:reason===DONE,finishedAt:Date.now(),score:score(st),away:false});
 save();report();showResult(true);
+}
+
+// leaving the page: the first time is a warning, the second time closes the quiz
+function leave(){
+if(!st||st.status!=='started'||st.away)return;
+if((st.exits||0)>=1){st.exits=2;finish(SECOND);return}
+clearInterval(tick);clearInterval(wt2);pauseAt=0;$('warn2').classList.add('hide');
+st.exits=1;st.away=true;st.awayAt=Date.now();st.dl=dl;save();
+}
+function back(){
+if(!st||st.status!=='started'||!st.away)return;
+st.away=false;st.awayMs=(st.awayMs||0)+Math.max(0,Date.now()-(st.awayAt||Date.now()));save();
+let expired=false;
+if(Date.now()>=dl){expired=true;busy=false;next();if(!st||st.status!=='started')return}
+warnAgain(expired);
+}
+function warnAgain(expired){
+pauseAt=Date.now();clearInterval(tick);setAlert();
+$('w2Tip').textContent=expired?'Время на вопрос, с которого вы вышли, закончилось, пока вас не было.':'Таймер вопроса шёл, пока вас не было. Пока открыто это окно, время стоит.';
+$('warn2').classList.remove('hide');
+let n=3;const g=$('goBtn2');g.disabled=true;g.textContent=`Понятно, продолжить (${n})`;
+clearInterval(wt2);wt2=setInterval(()=>{n--;if(n>0)g.textContent=`Понятно, продолжить (${n})`;else{clearInterval(wt2);g.disabled=false;g.textContent='Понятно, продолжить';g.focus()}},1000);
+}
+function resumeQ(){
+$('warn2').classList.add('hide');clearInterval(wt2);
+if(!st||st.status!=='started')return;
+if(pauseAt){dl+=Date.now()-pauseAt;pauseAt=0}
+st.dl=dl;save();clearInterval(tick);tick=setInterval(tickF,200);tickF();
 }
 
 function dur(ms){const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+' мин '+(s%60)+' с'}
@@ -361,7 +406,7 @@ function details(){return(st.qs||[]).map((s,k)=>{const q=pq(s);if(!q.x)return ''
 function report(){
 if(!FORM.url||!st||st.status!=='done'||st.sent)return;
 if(navigator.onLine===false){sstat();return}
-const s=nv(st.score,score(st)),how=String(st.reason||'').replace(/\.$/,'')+' ('+dur((st.finishedAt||Date.now())-st.startedAt)+')';
+const s=nv(st.score,score(st)),ex=st.exits?' · выходов из квиза: '+st.exits+(st.awayMs?', вне квиза '+dur(st.awayMs):''):'',how=String(st.reason||'').replace(/\.$/,'')+ex+' ('+dur((st.finishedAt||Date.now())-st.startedAt)+')';
 const v={name:st.name,cls:st.cls,grade:st.cls,sec:S.t,score:s+' из '+N,mark:String(mark(s,N)),how:FORM.e.sec?how:S.t+' · '+how,ans:details()};
 const b=new URLSearchParams();for(const k in FORM.e)if(v[k]!=null)b.append(FORM.e[k],v[k]);
 let ok=false;try{ok=navigator.sendBeacon(FORM.url,b)}catch(e){}
@@ -432,15 +477,18 @@ $('opts').addEventListener('click',e=>choose(e.target.closest('.op')));
 $('nextBtn').addEventListener('click',()=>{if(sel!=null)next()});
 document.addEventListener('keydown',e=>{if(cur!=='quiz')return;const k='1234'.indexOf(e.key);if(k>=0&&$('opts').children[k])choose($('opts').children[k]);else if(e.key==='Enter'&&sel!=null){e.preventDefault();next()}});
 ['copy','cut','contextmenu','selectstart','dragstart'].forEach(ev=>$('quiz').addEventListener(ev,e=>e.preventDefault()));
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')finish('Вы вышли из квиза (свернули браузер или переключились) — квиз закрыт.')});
-addEventListener('pagehide',()=>finish('Страница была закрыта — квиз закрыт.'));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')leave();else back()});
+addEventListener('pagehide',leave);
+addEventListener('pageshow',e=>{if(e.persisted)back()});
+$('goBtn2').addEventListener('click',resumeQ);
 addEventListener('beforeunload',e=>{if(st&&st.status==='started'){e.preventDefault();e.returnValue=''}});
 addEventListener('online',report);
 $('tBtn').addEventListener('click',()=>{$('tBox').classList.toggle('hide');if(!$('tBox').classList.contains('hide'))$('pin').focus()});
 $('pinBtn').addEventListener('click',tryPin);
 $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
 
-if(st){if(st.status==='started'){Object.assign(st,{status:'done',reason:'Квиз был прерван: страница закрылась во время работы.',full:false,finishedAt:Date.now(),score:score(st)});save()}showResult(false);report()}else show('intro');
+if(st&&st.status==='started'&&st.away&&st.exits===1){dl=st.dl||Date.now();enterQuiz();renderQ(true);back()}
+else if(st){if(st.status==='started'){Object.assign(st,{status:'done',reason:'Квиз был прерван: страница закрылась во время работы.',full:false,finishedAt:Date.now(),score:score(st)});save()}showResult(false);report()}else show('intro');
 window.__gq=1;
 })();
 </script>
