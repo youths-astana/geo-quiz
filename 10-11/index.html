@@ -42,7 +42,13 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .brand .em{width:62px;height:62px;flex:none;margin-right:11px;border-radius:50%;box-shadow:0 3px 12px rgba(0,0,0,.28)}
 .brand .wm{height:28px;width:auto;display:block}
 @media(max-width:359px){.brand{padding-right:12px}.brand .em{width:50px;height:50px;margin-right:9px}.brand .wm{height:22px}}
-.lang{display:flex;flex:none;margin-left:10px;padding:3px;border-radius:999px;background:rgba(6,20,28,.26)}
+.lang{position:relative;display:flex;flex:none;margin-left:10px;padding:3px;border-radius:999px;background:rgba(6,20,28,.26)}
+/* the white pill slides under the chosen language, with a shine across it while it moves */
+.lang .lg{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;pointer-events:none;background:linear-gradient(110deg,#fff 38%,var(--accl) 50%,#fff 62%) 100% 0/260% 100% no-repeat;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);transition:transform .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1)}
+.lang .lg.mv{animation:shine .8s cubic-bezier(.22,1,.36,1)}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.lang.gl button{position:relative;z-index:1;transition:color .35s,opacity .35s}
+.lang.gl button[aria-pressed=true]{background:transparent}
 .lang button{border:0;background:transparent;color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;min-height:36px;min-width:50px;padding:0 10px;border-radius:999px;opacity:.82;transition:background .15s,color .15s}
 .lang button[aria-pressed=true]{background:#fff;color:var(--accd);opacity:1}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
@@ -155,7 +161,7 @@ canvas.confetti{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:1
 <div class="bin">
 <div class="top rise">
 <div class="brand"><img class="em" src="../logos/binom-emblem-qr.png" alt="" width="62" height="62"><img class="wm" src="../logos/binom-wordmark-light.png" alt="Binom School" width="99" height="28"></div>
-<div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-l="kk" aria-pressed="true">ҚАЗ</button><button type="button" data-l="ru" aria-pressed="false">РУС</button></div>
+<div class="lang" id="langBox" role="group" aria-label="Тіл / Язык"><i class="lg" id="lg" aria-hidden="true"></i><button type="button" data-l="kk" aria-pressed="true">ҚАЗ</button><button type="button" data-l="ru" aria-pressed="false">РУС</button></div>
 </div>
 <div class="hgrid">
 <div>
@@ -541,7 +547,7 @@ let LANG=(()=>{let q=null;try{q=new URLSearchParams(location.search).get('lang')
 const tr=(k,o)=>{let s=(I18N[LANG]||I18N.kk)[k];if(s==null)s=I18N.kk[k];if(s==null)s=k;if(o)Object.keys(o).forEach(x=>{s=s.split('{'+x+'}').join(o[x])});return s};
 const p2=n=>(n<10?'0':'')+n;
 const when=t=>{if(!t)return '';const d=new Date(t);return d.getDate()+' '+tr('months')[d.getMonth()]+', '+p2(d.getHours())+':'+p2(d.getMinutes())};
-let accNow='',likeN=null,likeT=null,likeR=null;
+let accNow='',likeN=null,likeT=null,likeR=null,glided=false;
 let me=loadMe(),st=null,T=null,cur='home',sel=null,tick=null,dl=0,busy=false,wt=null,wt2=null,pauseAt=0,pend=null,afterMe=null;
 
 function loadMe(){try{const v=JSON.parse(localStorage.getItem(MEK));return v&&v.name?v:null}catch(e){return null}}
@@ -563,6 +569,18 @@ if(FORM.url)$('r4').textContent=tr('r4f');
 $('moreBtn').textContent=tr($('rFull').classList.contains('hide')?'more':'less');
 $('scale').innerHTML=`<tr><th>${tr('scMark')}</th><td>«5»</td><td>«4»</td><td>«3»</td><td>«2»</td></tr><tr><th>${tr('scPct')}</th><td>90%+</td><td>70%+</td><td>45%+</td><td>&lt;45%</td></tr>`;
 }
+// language switch: the pill glides to the chosen button; the page text fades in again in the new language
+function glide(anim){
+const g=$('lg'),b=document.querySelector('.lang button[aria-pressed=true]');if(!g||!b||!b.offsetWidth)return;
+const jump=!anim||!glided||RM;if(jump)g.style.transition='none';
+g.style.width=b.offsetWidth+'px';g.style.transform='translateX('+b.offsetLeft+'px)';
+if(jump){void g.offsetWidth;g.style.transition=''}else{g.classList.remove('mv');void g.offsetWidth;g.classList.add('mv')}
+glided=true;$('langBox').classList.add('gl');
+}
+function langFx(){
+if(RM)return;const h=$('home'),els=[h.querySelector('h1'),h.querySelector('.hsub'),h.querySelector('.gchip')].concat(Array.prototype.slice.call(h.querySelectorAll('.wrap>.card')));
+els.forEach((el,i)=>{if(el&&el.animate)el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:480,delay:60+i*45,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})});
+}
 function initials(n){return String(n).trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase()}
 
 function renderHome(){
@@ -574,7 +592,7 @@ $('meForm').classList.toggle('hide',has);$('meRow').classList.toggle('hide',!has
 if(has){$('meName').textContent=me.name;$('meCls').textContent=me.cls;$('meAv').textContent=initials(me.name)}
 $('list').innerHTML=G.topics.map(t=>item(t,false)).join('');
 $('genBox').innerHTML=item(G.gen,true);
-show('home');
+show('home');if(!glided)glide(false);
 }
 function item(t,gen){
 const r=load(t.id),dk=dark(),done=r&&r.status==='done',full=done&&r.reason==='done',n=r&&r.qs?r.qs.length:t.n;
@@ -815,7 +833,9 @@ $('pin').value='';$('pinErr').textContent=tr(p.until>now?'pinLock':'pinBad');
 }
 
 applyLang();
-all('.lang button',b=>b.addEventListener('click',()=>{const l=b.getAttribute('data-l');if(l===LANG||cur!=='home')return;LANG=l;try{localStorage.setItem(LK,l)}catch(e){}applyLang();renderHome()}));
+all('.lang button',b=>b.addEventListener('click',()=>{const l=b.getAttribute('data-l');if(l===LANG||cur!=='home')return;LANG=l;try{localStorage.setItem(LK,l)}catch(e){}applyLang();glide(true);renderHome();langFx()}));
+addEventListener('resize',()=>{if(cur==='home')glide(false)});
+try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cur==='home')glide(false)})}catch(e){}
 $('meBtn').addEventListener('click',saveMe);
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('cl').focus()}});
 $('cl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveMe()}});
