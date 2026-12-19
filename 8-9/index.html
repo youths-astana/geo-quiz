@@ -38,10 +38,10 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .band.grey{--acc:#5d6f74;--accd:#414e51;--accl:#aeb7ba}
 .bin{max-width:720px;margin:0 auto;position:relative}
 .top{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
-.brand{display:flex;align-items:center;flex:none;padding:5px 16px 5px 5px;border-radius:999px;background:rgba(6,20,28,.26)}
-.brand .em{width:62px;height:62px;flex:none;margin-right:11px;border-radius:50%;box-shadow:0 3px 12px rgba(0,0,0,.28)}
-.brand .wm{height:28px;width:auto;display:block}
-@media(max-width:359px){.brand{padding-right:12px}.brand .em{width:50px;height:50px;margin-right:9px}.brand .wm{height:22px}}
+.brand{display:flex;align-items:center;flex:none;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(6,20,28,.26)}
+.brand .em{width:50px;height:50px;flex:none;margin-right:10px;border-radius:50%;box-shadow:0 3px 12px rgba(0,0,0,.28)}
+.brand .wm{height:24px;width:auto;display:block}
+@media(max-width:359px){.brand{padding-right:12px}.brand .em{width:44px;height:44px;margin-right:9px}.brand .wm{height:21px}}
 .lang{position:relative;display:flex;flex:none;margin-left:10px;padding:3px;border-radius:999px;background:rgba(6,20,28,.26)}
 /* the white pill slides under the chosen language, with a shine across it while it moves */
 .lang .lg{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;pointer-events:none;background:linear-gradient(110deg,#fff 38%,var(--accl) 50%,#fff 62%) 100% 0/260% 100% no-repeat;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);transition:transform .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1)}
@@ -160,7 +160,7 @@ canvas.confetti{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:1
 <i class="tw" style="left:8%;top:44%"></i><i class="tw" style="left:46%;top:24%;animation-delay:.8s"></i><i class="tw" style="left:30%;top:82%;animation-delay:1.6s"></i><i class="tw" style="left:66%;top:66%;animation-delay:2.2s"></i>
 <div class="bin">
 <div class="top rise">
-<div class="brand"><img class="em" src="../logos/binom-emblem-qr.png" alt="" width="62" height="62"><img class="wm" src="../logos/binom-wordmark-light.png" alt="Binom School" width="99" height="28"></div>
+<div class="brand"><img class="em" src="../logos/binom-emblem-qr.png" alt="" width="50" height="50"><img class="wm" src="../logos/binom-wordmark-light.png" alt="Binom School" width="85" height="24"></div>
 <div class="lang" id="langBox" role="group" aria-label="Тіл / Язык"><i class="lg" id="lg" aria-hidden="true"></i><button type="button" data-l="kk" aria-pressed="true">ҚАЗ</button><button type="button" data-l="ru" aria-pressed="false">РУС</button></div>
 </div>
 <div class="hgrid">
@@ -237,7 +237,7 @@ canvas.confetti{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:1
 .gqk svg{flex:none;margin-right:7px}
 .kick{font-weight:600;font-size:13.5px;opacity:.88;display:flex;align-items:center;margin-top:3px;line-height:1.25}
 .kick svg{flex:none;width:16px;height:16px;margin-right:6px}
-.wmq{height:26px;width:auto;flex:none;margin-left:10px;padding:4px 9px;border-radius:9px;background:rgba(6,20,28,.34)}
+.wmq{height:24px;width:auto;flex:none;margin-left:10px;padding:4px 9px;border-radius:9px;background:rgba(6,20,28,.34)}
 .who{font-weight:700;font-size:16px;line-height:1.3;overflow-wrap:anywhere;margin-top:10px}.who span{opacity:.8;font-weight:500}
 .qhead{display:flex;align-items:center;margin-top:10px}
 .qhead .grow{flex:1;margin-right:14px}
@@ -275,7 +275,7 @@ canvas.confetti{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:1
 </style>
 <header class="band">
 <div class="bin">
-<div class="qtop"><div><div class="gqk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-i="title"></span></div><div class="kick" id="qsec"></div></div><img class="wmq" src="../logos/binom-wordmark-light.png" alt="Binom School" width="92" height="26"></div>
+<div class="qtop"><div><div class="gqk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-i="title"></span></div><div class="kick" id="qsec"></div></div><img class="wmq" src="../logos/binom-wordmark-light.png" alt="Binom School" width="85" height="24"></div>
 <div class="who" id="who"></div>
 <div class="qhead">
 <div class="grow"><div class="qcount"><span data-i="qWord"></span> <b id="qNo">1</b> <span data-i="of"></span> <b id="qOf">10</b></div><div class="prog" id="prog"></div></div>
@@ -355,7 +355,7 @@ canvas.confetti{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:1
 <header class="band" id="rBand">
 <i class="tw" style="left:12%;top:40%"></i><i class="tw" style="left:78%;top:28%;animation-delay:1s"></i><i class="tw" style="left:52%;top:74%;animation-delay:2s"></i>
 <div class="bin">
-<div class="top"><div class="brand"><img class="em" src="../logos/binom-emblem-qr.png" alt="" width="62" height="62"><img class="wm" src="../logos/binom-wordmark-light.png" alt="Binom School" width="99" height="28"></div></div>
+<div class="top"><div class="brand"><img class="em" src="../logos/binom-emblem-qr.png" alt="" width="50" height="50"><img class="wm" src="../logos/binom-wordmark-light.png" alt="Binom School" width="85" height="24"></div></div>
 <div class="rkick" id="rKick"></div>
 <h1 id="rTitle" class="rin"></h1>
 <p id="rSub" style="margin:6px 0 0;opacity:.92"></p>
